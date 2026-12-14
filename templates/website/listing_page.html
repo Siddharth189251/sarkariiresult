@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+{% block title %}<title>{{ page_title }} | Result-India</title>{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ page_description }}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title }} | Result-India">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="Result-India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }} | Result-India">
+<meta name="twitter:description" content="{{ page_description }}">
+{% endblock %}
+{% block script %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ page_title|escapejs }} | Result-India",
+  "description": "{{ page_description|escapejs }}",
+  "url": "{{ canonical_url|escapejs }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Result-India",
+    "url": "{{ site_url|escapejs }}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site_url|escapejs }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ page_title|escapejs }}",
+      "item": "{{ site_url|escapejs }}{{ request.path|escapejs }}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+<div class="relative z-10 pt-6 pb-20 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex mb-6 text-sm font-medium text-slate-500" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2">
+            <li><a href="{% url 'home' %}" class="hover:text-rose-700 transition-colors font-semibold">Home</a></li>
+            <li class="text-slate-400" aria-hidden="true">/</li>
+            <li class="text-rose-800 font-bold">{{ page_title }}</li>
+        </ol>
+    </nav>
+    <div class="relative mb-6">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-2xl" aria-hidden="true">search</span>
+        <input id="listing-search" type="text" aria-label="{{ search_placeholder }}" placeholder="{{ search_placeholder }}" class="w-full rounded-full border border-gray-300 bg-white py-3.5 pl-12 pr-12 text-base text-gray-800 shadow-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-200">
+        <button id="clear-search" type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 hidden" title="Clear search" aria-label="Clear search">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+    </div>
+    <div class="flex flex-col overflow-hidden rounded-2xl border-[2px] border-t border-amber-300 bg-white shadow-large transition-all hover:shadow-medium">
+        <div class="flex items-center justify-between bg-rose-700 p-4">
+            <h1 class="flex items-center gap-2 text-xl font-black text-white">
+                <span class="material-symbols-outlined text-3xl" aria-hidden="true">{{ page_icon }}</span>{{ page_title }}
+            </h1>
+            <span class="rounded-full border border-white/30 bg-white/20 px-3.5 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-sm">
+                <span id="visible-item-count">{{ page_obj|length }}</span> Updates
+            </span>
+        </div>
+        <div id="listing-items" class="flex flex-col divide-y divide-gray-150">
+            {% for item in page_obj %}
+                {% if listing_type == 'admission' %}
+                    {% url 'job_detail' item.admission.category.slug item.admission.slug as detail_url %}
+                {% elif listing_type == 'syllabus' or listing_type == 'important' or listing_type == 'verification' %}
+                    {% url 'job_detail' item.syllabus_certificate.category.slug item.syllabus_certificate.slug as detail_url %}
+                {% else %}
+                    {% if item.parent_item %}
+                        {% url 'job_detail' item.parent_item.category.slug item.parent_item.slug as detail_url %}
+                    {% else %}
+                        {% url 'home' as detail_url %}
+                    {% endif %}
+                {% endif %}
+            <a class="listing-item group relative flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-rose-50 sm:flex-row sm:items-center sm:justify-between sm:gap-4" href="{{ detail_url }}" data-item-title="{{ item.title|lower }}">
+                <div class="flex min-w-0 flex-1 items-start gap-3">
+                    <span class="mt-0.5 shrink-0 text-xl leading-none text-rose-700" aria-hidden="true">•</span>
+                    <h2 class="min-w-0 text-[0.95rem] font-semibold leading-snug text-blue-800 transition-colors group-hover:text-rose-700 group-hover:underline sm:text-base">{{ item.title }}</h2>
+                </div>
+                <div class="ml-7 flex shrink-0 items-center gap-2 self-start sm:ml-0 sm:self-center">
+                    <span class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">update</span>{{ item.post_date }}
+                    </span>
+                    <span class="material-symbols-outlined hidden text-xl text-gray-400 transition-colors group-hover:text-rose-600 sm:inline-block" aria-hidden="true">chevron_right</span>
+                </div>
+            </a>
+            {% empty %}
+            <div class="p-10 text-center font-medium text-gray-500">{{ empty_message }}</div>
+            {% endfor %}
+            <div id="no-results-msg" class="hidden p-10 text-center text-gray-500">
+                <span class="material-symbols-outlined mb-2 block text-4xl text-gray-400" aria-hidden="true">search_off</span>
+                <p class="font-bold text-gray-700">Koi update nahi mila</p>
+                <p class="mt-1 text-sm">Kripya alag keyword se search karein.</p>
+            </div>
+        </div>
+    </div>
+    {% include "website/_pagination.html" %}
+</div>
+<script>document.addEventListener("DOMContentLoaded",()=>{const input=document.getElementById("listing-search"),clear=document.getElementById("clear-search"),items=[...document.querySelectorAll(".listing-item")],count=document.getElementById("visible-item-count"),empty=document.getElementById("no-results-msg"),pagination=document.getElementById("pagination-section");const filter=()=>{const query=input.value.trim().toLowerCase();let visible=0;items.forEach(item=>{const matches=!query||item.dataset.itemTitle.includes(query);item.style.display=matches?"flex":"none";visible+=matches?1:0});clear.classList.toggle("hidden",!query);count.textContent=visible;empty.classList.toggle("hidden",visible>0);if(pagination)pagination.style.display=query?"none":""};input.addEventListener("input",filter);clear.addEventListener("click",()=>{input.value="";filter();input.focus()})});</script>
+{% endblock %}

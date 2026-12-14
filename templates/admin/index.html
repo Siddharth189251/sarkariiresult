@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <p class="dashboard-kicker">RESULT-INDIA ADMIN</p>
+        <h1>Welcome back, {{ user.get_short_name|default:user.get_username }}</h1>
+        <p>Manage jobs, admit cards, results and every public update from one workspace.</p>
+    </div>
+    <a href="{% url 'admin:latestjob_job_add' %}" class="dashboard-primary-action">+ Add a new job</a>
+</section>
+
+<section class="dashboard-workflow" aria-label="Publishing workflow">
+    <div><span class="workflow-icon">1</span><strong>Create job</strong><small>Add the full recruitment details.</small></div>
+    <div><span class="workflow-icon">2</span><strong>Add update</strong><small>Publish it under jobs, results or cards.</small></div>
+    <div><span class="workflow-icon">3</span><strong>Review live site</strong><small>Confirm it appears correctly for visitors.</small></div>
+</section>
+
+<div id="content-main" class="dashboard-apps">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Result-India Admin{% endblock %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/result-india-admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div class="result-admin-brand">
+    <span class="result-admin-mark">RI</span>
+    <div>
+        <a href="{% url 'admin:index' %}">Result-India</a>
+        <span>Content Command Center</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<a class="view-site-link" href="/" target="_blank" rel="noopener">View website ↗</a>
+{% endblock %}

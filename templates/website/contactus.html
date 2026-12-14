@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}<title>Contact Result-India | Support and Corrections</title>{% endblock %}
+{% block meta %}
+<meta name="description" content="Contact Result-India to report an incorrect government job, result, admit card or official-link update.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Result-India | Support and Corrections">
+<meta property="og:description" content="Contact Result-India to report an incorrect government job, result, admit card or official-link update.">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="Result-India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact Result-India | Support and Corrections">
+<meta name="twitter:description" content="Contact Result-India to report an incorrect government job, result, admit card or official-link update.">
+{% endblock %}
+{% block script %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Result-India",
+  "url": "{{ canonical_url|escapejs }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Result-India",
+    "url": "{{ site_url|escapejs }}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site_url|escapejs }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact Us",
+      "item": "{{ site_url|escapejs }}{% url 'contactus' %}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+  <nav class="mb-6 text-sm text-slate-600" aria-label="Breadcrumb"><a class="font-semibold text-rose-800 hover:underline" href="{% url 'home' %}">Home</a> <span aria-hidden="true">/</span> Contact</nav>
+  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+    <h1 class="text-3xl font-black text-slate-900">Contact Result-India</h1>
+    <p class="mt-4 leading-7 text-slate-700">Found an incorrect deadline, broken official link or outdated exam update? Please contact the Result-India team at <a class="font-semibold text-rose-800 hover:underline" href="mailto:contact@result-india.com">contact@result-india.com</a>. Include the page URL, the official source and the correction needed so we can review it quickly.</p>
+    <h2 class="mt-8 text-xl font-bold text-slate-900">Editorial standards</h2>
+    <p class="mt-3 leading-7 text-slate-700">We aim to link to official recruitment bodies and update notices when source information changes. Always verify final eligibility, dates and application instructions on the relevant official website before applying.</p>
+    <p class="mt-6 text-sm text-slate-600">Result-India is an independent information portal and is not affiliated with any government department.</p>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav id="pagination-section" aria-label="Pagination"
+    class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-200">
+    <div class="text-sm font-semibold text-gray-600">
+        Page <span class="font-bold text-gray-900">{{ page_obj.number }}</span> of <span class="font-bold text-gray-900">{{ page_obj.paginator.num_pages }}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2">
+        {% if page_obj.has_previous %}
+        <a href="{% if page_obj.previous_page_number == 1 %}?{% else %}?page={{ page_obj.previous_page_number }}{% endif %}"
+            rel="prev"
+            class="px-4 py-2 bg-gray-100 hover:bg-rose-700 hover:text-white rounded-full text-sm font-bold text-gray-700 transition-all">Previous</a>
+        {% endif %}
+
+        {% for num in page_range %}
+            {% if num == ellipsis_token %}
+            <span class="px-2 py-2 text-sm font-bold text-gray-400">…</span>
+            {% elif num == page_obj.number %}
+            <span aria-current="page" class="px-4 py-2 bg-rose-700 text-white rounded-full text-sm font-bold shadow-sm">{{ num }}</span>
+            {% else %}
+            <a href="{% if num == 1 %}{{ request.path }}{% else %}?page={{ num }}{% endif %}"
+                class="px-3.5 py-2 bg-gray-100 hover:bg-rose-700 hover:text-white rounded-full text-sm font-bold text-gray-700 transition-all">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}"
+            rel="next"
+            class="px-4 py-2 bg-gray-100 hover:bg-rose-700 hover:text-white rounded-full text-sm font-bold text-gray-700 transition-all">Next</a>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}

@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% block title %}
+    <title>Result-India.com : Sarkari Results, Latest Online Form | Result 2026</title>
+    {% endblock %}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="alternate" hreflang="en-IN" href="{{ canonical_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}">
+    {% if prev_url %}<link rel="prev" href="{{ prev_url }}">{% endif %}
+    {% if next_url %}<link rel="next" href="{{ next_url }}">{% endif %}
+
+    {% block meta %}
+    <meta name="description"
+        content="Sarkari Result, Sarkari Results : Result-India.com provides latest Sarkari Result Jobs, Online Form, Sarkari Naukri alerts across Railway, Bank, SSC, Police, UPSC and State exams." />
+    <meta name="rating" content="general" />
+    <meta http-equiv="content-language" content="en" />
+    <meta name="distribution" content="global" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    {% endblock %}
+
+    {% block social_image %}
+    <meta property="og:image" content="{{ site_url }}{% static 'logo.png' %}" />
+    <meta name="twitter:image" content="{{ site_url }}{% static 'logo.png' %}" />
+    {% endblock %}
+
+    <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="{% static 'css/tailwind.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css">
+
+    {% block script %}
+    {% endblock %}
+</head>
+
+<body
+    class="min-h-screen flex flex-col max-w-[1500px] mx-auto text-gray-900 antialiased selection:bg-purple-100 selection:text-purple-900 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-[100] bg-rose-800 border-[2px] border-t-[0px] border-amber-300 rounded-lg text-white mb-2">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 lg:h-20 gap-4">
+                <!-- Logo -->
+                <a href="{% url 'home' %}" class="flex items-center gap-3 shrink-0">
+                    <div
+                        class="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg overflow-hidden">
+                        <picture>
+                            <source srcset="{% static 'logo.webp' %}" type="image/webp">
+                            <img src="{% static 'logo.png' %}" alt="Result-India logo" width="552" height="444" decoding="async" class="w-full h-full object-cover">
+                        </picture>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-black text-white leading-none tracking-tight">
+                            Result-India.com
+                        </p>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                            <p class="text-[11px] sm:text-xs font-bold text-green-300 uppercase tracking-wide">Live Government Jobs Updates</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1 p-1.5 bg-rose-800 rounded-full">
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'home' %}">Home</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'latestjob' %}">Latest Jobs</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'result' %}">Results</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'admitcard' %}">Admit Card</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'answerkey' %}">Answer Key</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'syllabus' %}">Syllabus</a>
+                    <a class="px-4 py-2 rounded-full text-sm font-bold text-white hover:text-gray-900 hover:bg-white transition-all"
+                        href="{% url 'admission' %}">Admission</a>
+                </nav>
+            </div>
+
+            <!-- Mobile Navigation (server-rendered for mobile-first indexing and zero-JS access) -->
+            <nav aria-label="Mobile navigation" class="flex lg:hidden flex-wrap items-center gap-1.5 pb-3 border-t border-white/15 pt-2">
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'home' %}">Home</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'latestjob' %}">Latest Jobs</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'result' %}">Results</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'admitcard' %}">Admit Card</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'answerkey' %}">Answer Key</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'syllabus' %}">Syllabus</a>
+                <a class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white hover:text-gray-900 transition-colors" href="{% url 'admission' %}">Admission</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="mt-auto bg-gradient-to-br from-rose-800 via-rose-800 to-violet-900 text-rose-100">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-6">
+            <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-300 text-rose-900 shadow-lg"><span class="material-symbols-outlined text-3xl" aria-hidden="true">school</span></div>
+                        <div><p class="text-2xl font-black tracking-tight text-white">Result-India<span class="text-amber-300">.com</span></p><p class="text-[10px] font-bold uppercase tracking-[0.18em] text-rose-200">Government exam updates</p></div>
+                    </div>
+                    <p class="mt-5 max-w-sm text-sm leading-6 text-rose-100/85">Find government jobs, results, admit cards, answer keys and important exam updates in one simple place.</p>
+                    <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-white/10 px-3 py-2 text-xs font-bold text-amber-100"><span class="material-symbols-outlined text-base text-amber-300" aria-hidden="true">verified</span> Updates curated for aspirants</div>
+                </div>
+                <div>
+                    <h2 class="text-sm font-black uppercase tracking-wider text-amber-300">Explore</h2>
+                    <ul class="mt-4 space-y-3 text-sm font-medium">
+                        <li><a class="transition hover:text-amber-300" href="{% url 'latestjob' %}">Latest Jobs</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'result' %}">Latest Results</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'admitcard' %}">Admit Cards</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'answerkey' %}">Answer Keys</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-sm font-black uppercase tracking-wider text-amber-300">Resources</h2>
+                    <ul class="mt-4 space-y-3 text-sm font-medium">
+                        <li><a class="transition hover:text-amber-300" href="{% url 'admission' %}">Admissions</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'syllabus' %}">Syllabus</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'important' %}">Important Updates</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'verification' %}">Certificate Verification</a></li>
+                        <li><a class="transition hover:text-amber-300" href="{% url 'contactus' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-white/15 bg-white/10 p-5">
+                    <span class="material-symbols-outlined text-3xl text-amber-300" aria-hidden="true">notifications_active</span>
+                    <h2 class="mt-3 text-lg font-black text-white">Never miss an update</h2>
+                    <p class="mt-2 text-sm leading-5 text-rose-100/85">See fresh recruitment notices, exam dates and result announcements.</p>
+                    <a href="{% url 'latestjob' %}" class="mt-4 inline-flex items-center gap-1 text-sm font-black text-amber-300 hover:text-amber-200">View new jobs <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
+                </div>
+            </div>
+            <div class="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-xs font-medium text-rose-200 sm:flex-row sm:items-center sm:justify-between">
+                <p>© {% now "Y" %} Result-India.com. All rights reserved.</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                    <a class="hover:text-amber-300" href="{% url 'privacy-policy' %}">Privacy Policy</a>
+                    <a class="hover:text-amber-300" href="{% url 'terms-and-conditions' %}">Terms &amp; Conditions</a>
+                    <a class="hover:text-amber-300" href="{% url 'sitemap' %}">Sitemap</a>
+                    <a class="hover:text-amber-300" href="{% url 'contactus' %}">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

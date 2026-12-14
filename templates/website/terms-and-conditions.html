@@ -1,0 +1,148 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+<title>Terms & Conditions - Result-India.com</title>
+{% endblock %}
+
+{% block meta %}
+{% with page_url=canonical_url %}
+<meta name="description"
+  content="Terms & Conditions for Result-India.com. Read our terms of service and usage guidelines." />
+<meta name="keywords" content="Terms and Conditions, Result-India.com Terms, Result India Terms of Service" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terms & Conditions - Result-India.com">
+<meta property="og:description"
+  content="Terms & Conditions for Result-India.com. Read our terms of service and usage guidelines.">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:site_name" content="Result-India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms & Conditions - Result-India.com">
+<meta name="twitter:description"
+  content="Terms & Conditions for Result-India.com. Read our terms of service and usage guidelines.">
+{% endwith %}
+{% endblock %}
+
+{% block script %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms & Conditions - Result-India.com",
+  "description": "Terms & Conditions for Result-India.com. Read our terms of service and usage guidelines.",
+  "url": "{{ canonical_url|escapejs }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Result-India",
+    "url": "{{ site_url|escapejs }}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{ site_url|escapejs }}{% static 'logo.png' %}"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site_url|escapejs }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Terms & Conditions",
+      "item": "{{ site_url|escapejs }}{% url 'terms-and-conditions' %}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="w-full bg-gray-50 pb-12">
+  <!-- Gradient Header -->
+  <div class="bg-gradient-to-br from-blue-300 via-purple-300 to-pink-300 pt-16 pb-24 text-center px-4 relative overflow-hidden">
+    <div class="relative z-10">
+      <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-4 tracking-tight drop-shadow-sm">Terms &amp; <span
+          class="text-white drop-shadow-md">Conditions</span></h1>
+      <p class="text-gray-800 font-bold text-lg drop-shadow-sm">Result-India.com &bull; Last updated: May 2024</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+    <div class="bg-white rounded-3xl shadow-large p-8 md:p-12 border-4 border-white/50">
+      <div class="prose prose-blue max-w-none text-gray-700">
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">1. Introduction</h2>
+          <p class="mb-4">Welcome to <strong>Result-India.com</strong>. These Terms &amp; Conditions govern your use of our
+            website and services. By accessing or using Result-India.com, you agree to be bound by these terms. If you
+            disagree with any part of these terms, you may not access our website.</p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">2. Use of Information</h2>
+          <ul class="list-disc pl-6 mb-4 space-y-2">
+            <li>Result-India.com provides information related to government jobs, results, admit cards, and educational
+              updates.</li>
+            <li>While we strive to ensure the accuracy of the information provided, we do not guarantee its completeness
+              or reliability. Users are advised to verify information from official sources before making any decisions.
+            </li>
+            <li>The content on this website is for general informational purposes only and does not constitute
+              professional advice.</li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">3. User Conduct</h2>
+          <p class="mb-4">By using our website, you agree not to:</p>
+          <ul class="list-disc pl-6 mb-4 space-y-2">
+            <li>Use the website in any way that causes damage to the website or impairs its availability or
+              accessibility.</li>
+            <li>Use the website in any way which is unlawful, illegal, fraudulent, or harmful.</li>
+            <li>Engage in any data mining, data harvesting, data extracting, or any other similar activity in relation
+              to this website.</li>
+          </ul>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">4. Links to Third-Party Websites</h2>
+          <p class="mb-4">Our website may contain links to third-party websites or services that are not owned or
+            controlled by Result-India.com. We have no control over, and assume no responsibility for, the content,
+            privacy policies, or practices of any third-party websites or services. You further acknowledge and agree
+            that Result-India.com shall not be responsible or liable, directly or indirectly, for any damage or loss
+            caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods,
+            or services available on or through any such websites or services.</p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">5. Disclaimer of Warranties</h2>
+          <p class="mb-4">The website is provided on an "as is" and "as available" basis. Result-India.com makes no
+            representations or warranties of any kind, express or implied, regarding the operation of the website or the
+            information, content, materials, or products included on the website.</p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">6. Changes to Terms</h2>
+          <p class="mb-4">We reserve the right, at our sole discretion, to modify or replace these Terms at any time.
+            What constitutes a material change will be determined at our sole discretion. By continuing to access or use
+            our Service after those revisions become effective, you agree to be bound by the revised terms.</p>
+        </section>
+
+        <section class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">7. Contact Us</h2>
+          <p class="mb-4">If you have any questions about these Terms, please contact us at:</p>
+          <p class="font-medium text-blue-600"><a href="mailto:contact@result-india.com" class="hover:underline">contact@result-india.com</a></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

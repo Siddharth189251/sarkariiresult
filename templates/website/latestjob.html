@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+
+{% block title %}
+<title>Latest Jobs | Result-India</title>
+{% endblock %}
+
+{% block meta %}
+<meta name="description"
+    content="Browse the latest government jobs with direct links, paginated listings, and closing dates at Result-India.com." />
+<meta name="keywords"
+    content="latest jobs, sarkari result, government jobs, result-india, latest recruitment, online form" />
+<meta name="rating" content="general" />
+<meta http-equiv="content-language" content="en" />
+<meta name="distribution" content="global" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="Latest Jobs | Result-India">
+<meta property="og:description" content="Browse the latest government jobs with direct links and closing dates at Result-India.com.">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="Result-India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Latest Jobs | Result-India">
+<meta name="twitter:description" content="Browse the latest government jobs with direct links and closing dates at Result-India.com.">
+{% endblock %}
+
+{% block script %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Latest Jobs | Result-India",
+  "url": "{{ canonical_url|escapejs }}",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Result-India",
+    "url": "{{ site_url|escapejs }}"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site_url|escapejs }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Latest Jobs",
+      "item": "{{ site_url|escapejs }}{% url 'latestjob' %}"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="relative z-10 pt-6 pb-20 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav class="flex mb-6 text-sm font-medium text-slate-500" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2">
+            <li><a href="{% url 'home' %}" class="hover:text-rose-700 transition-colors font-semibold">Home</a></li>
+            <li class="text-slate-400" aria-hidden="true">/</li>
+            <li class="text-rose-800 font-bold">Latest Jobs</li>
+        </ol>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="relative mb-6">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-2xl" aria-hidden="true">search</span>
+        <input id="job-search" type="text" aria-label="Search latest jobs" placeholder="Search latest jobs (e.g. Railway, SSC, Police, UPSC)..."
+            class="w-full rounded-full border border-gray-300 bg-white py-3.5 pl-12 pr-12 text-base text-gray-800 shadow-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-200" />
+        <button id="clear-search" type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 hidden" title="Clear search" aria-label="Clear search">
+            <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+    </div>
+
+    <!-- Main Jobs Card -->
+    <div class="flex flex-col bg-white rounded-2xl shadow-large hover:shadow-medium transition-all border-[2px] border-t-[1px] border-amber-300 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-rose-700 p-4 flex items-center justify-between">
+            <h1 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-3xl" aria-hidden="true">work</span> Latest Jobs
+            </h1>
+            <span class="px-3.5 py-1 bg-white/20 border border-white/30 text-xs font-bold text-white rounded-full tracking-wide backdrop-blur-sm">
+                <span id="visible-job-count">{{ page_obj|length }}</span> Jobs Available
+            </span>
+        </div>
+
+        <!-- Job Items List -->
+        <div id="job-list" class="flex flex-col divide-y divide-gray-150">
+            {% for item in page_obj %}
+            <a class="group px-4 py-3.5 hover:bg-purple-50 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 relative job-item"
+                href="{% url 'job_detail' item.job.category.slug item.job.slug %}"
+                data-job-title="{{ item.title|lower }}">
+
+                <div class="flex items-start gap-3 flex-1 min-w-0">
+                    <span class="text-gray-900 text-sm mt-0.5 shrink-0 select-none"
+                        style="font-size: 22px; color: #000000; line-height: 1;" aria-hidden="true">•</span>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="text-[0.95rem] sm:text-base font-semibold text-blue-800 group-hover:text-purple-600 group-hover:underline leading-snug transition-colors">
+                            {{ item.title }}
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- SSR Last Date Badge & Arrow -->
+                <div class="shrink-0 flex items-center gap-2 self-start sm:self-center ml-7 sm:ml-0">
+                    {% if item.ssr_badge %}
+                    <span class="inline-flex items-center gap-1 bg-red-50 border border-red-300 text-red-700 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">alarm</span>
+                        <span>{{ item.ssr_badge }}</span>
+                    </span>
+                    {% endif %}
+                    <span class="material-symbols-outlined text-gray-400 group-hover:text-purple-600 text-xl transition-colors hidden sm:inline-block" aria-hidden="true">chevron_right</span>
+                </div>
+            </a>
+            {% empty %}
+            <div class="p-10 text-center text-gray-500 font-medium">
+                Latest job listings abhi available nahi hain.
+            </div>
+            {% endfor %}
+
+            <!-- No Search Results Found Message -->
+            <div id="no-results-msg" class="hidden p-10 text-center text-gray-500">
+                <span class="material-symbols-outlined text-4xl text-gray-400 mb-2 block" aria-hidden="true">search_off</span>
+                <p class="font-bold text-gray-700">Koi job nahi mili</p>
+                <p class="text-sm text-gray-500 mt-1">Kripya alag keyword se search karein.</p>
+            </div>
+        </div>
+    </div>
+
+    {% include "website/_pagination.html" %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("job-search");
+        const clearBtn = document.getElementById("clear-search");
+        const jobItems = Array.from(document.querySelectorAll("#job-list .job-item"));
+        const visibleCount = document.getElementById("visible-job-count");
+        const noResultsMsg = document.getElementById("no-results-msg");
+        const paginationSection = document.getElementById("pagination-section");
+
+        if (searchInput && jobItems.length) {
+            const handleSearch = () => {
+                const query = searchInput.value.trim().toLowerCase();
+                if (clearBtn) clearBtn.classList.toggle("hidden", query.length === 0);
+
+                let visibleJobs = 0;
+                jobItems.forEach((item) => {
+                    const title = (item.dataset.jobTitle || "").toLowerCase();
+                    const matches = !query || title.includes(query);
+                    item.style.display = matches ? "flex" : "none";
+                    if (matches) visibleJobs++;
+                });
+
+                if (visibleCount) visibleCount.textContent = visibleJobs;
+                if (noResultsMsg) noResultsMsg.classList.toggle("hidden", visibleJobs > 0);
+                if (paginationSection) paginationSection.style.display = query.length > 0 ? "none" : "";
+            };
+
+            searchInput.addEventListener("input", handleSearch);
+            if (clearBtn) {
+                clearBtn.addEventListener("click", function () {
+                    searchInput.value = "";
+                    handleSearch();
+                    searchInput.focus();
+                });
+            }
+        }
+    });
+</script>
+{% endblock %}
